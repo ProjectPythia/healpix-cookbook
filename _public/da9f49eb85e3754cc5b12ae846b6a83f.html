@@ -1,0 +1,788 @@
+<div><svg style="position: absolute; width: 0; height: 0; overflow: hidden">
+<defs>
+<symbol id="icon-database" viewBox="0 0 32 32">
+<path d="M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z"></path>
+<path d="M16 17c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+<path d="M16 26c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+</symbol>
+<symbol id="icon-file-text2" viewBox="0 0 32 32">
+<path d="M28.681 7.159c-0.694-0.947-1.662-2.053-2.724-3.116s-2.169-2.030-3.116-2.724c-1.612-1.182-2.393-1.319-2.841-1.319h-15.5c-1.378 0-2.5 1.121-2.5 2.5v27c0 1.378 1.122 2.5 2.5 2.5h23c1.378 0 2.5-1.122 2.5-2.5v-19.5c0-0.448-0.137-1.23-1.319-2.841zM24.543 5.457c0.959 0.959 1.712 1.825 2.268 2.543h-4.811v-4.811c0.718 0.556 1.584 1.309 2.543 2.268zM28 29.5c0 0.271-0.229 0.5-0.5 0.5h-23c-0.271 0-0.5-0.229-0.5-0.5v-27c0-0.271 0.229-0.5 0.5-0.5 0 0 15.499-0 15.5 0v7c0 0.552 0.448 1 1 1h7v19.5z"></path>
+<path d="M23 26h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 22h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 18h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+</symbol>
+</defs>
+</svg>
+<style>/* CSS stylesheet for displaying xarray objects in notebooks */
+
+:root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
+  );
+}
+
+html[theme="dark"],
+html[data-theme="dark"],
+body[data-theme="dark"],
+body.vscode-dark {
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
+  );
+}
+
+.xr-wrap {
+  display: block !important;
+  min-width: 300px;
+  max-width: 700px;
+  line-height: 1.6;
+  padding-bottom: 4px;
+}
+
+.xr-text-repr-fallback {
+  /* fallback to plain text repr when CSS is not injected (untrusted notebook) */
+  display: none;
+}
+
+.xr-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.xr-header {
+  border-bottom: solid 1px var(--xr-border-color);
+  margin-bottom: 4px;
+}
+
+.xr-header > div,
+.xr-header > ul {
+  display: inline;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.xr-obj-type,
+.xr-obj-name {
+  margin-left: 2px;
+  margin-right: 10px;
+}
+
+.xr-obj-type,
+.xr-group-box-contents > label {
+  color: var(--xr-font-color2);
+  display: block;
+}
+
+.xr-sections {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: 150px auto auto 1fr 0 20px 0 20px;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.xr-section-item {
+  display: contents;
+}
+
+.xr-section-item > input,
+.xr-group-box-contents > input,
+.xr-array-wrap > input {
+  display: block;
+  opacity: 0;
+  height: 0;
+  margin: 0;
+}
+
+.xr-section-item > input + label,
+.xr-var-item > input + label {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-item > input:enabled + label,
+.xr-var-item > input:enabled + label,
+.xr-array-wrap > input:enabled + label,
+.xr-group-box-contents > input:enabled + label {
+  cursor: pointer;
+  color: var(--xr-font-color2);
+}
+
+.xr-section-item > input:focus-visible + label,
+.xr-var-item > input:focus-visible + label,
+.xr-array-wrap > input:focus-visible + label,
+.xr-group-box-contents > input:focus-visible + label {
+  outline: auto;
+}
+
+.xr-section-item > input:enabled + label:hover,
+.xr-var-item > input:enabled + label:hover,
+.xr-array-wrap > input:enabled + label:hover,
+.xr-group-box-contents > input:enabled + label:hover {
+  color: var(--xr-font-color0);
+}
+
+.xr-section-summary {
+  grid-column: 1;
+  color: var(--xr-font-color2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.xr-section-summary > em {
+  font-weight: normal;
+}
+
+.xr-span-grid {
+  grid-column-end: -1;
+}
+
+.xr-section-summary > span {
+  display: inline-block;
+  padding-left: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label > span {
+  display: inline-block;
+  padding-left: 0.6em;
+}
+
+.xr-section-summary-in:disabled + label {
+  color: var(--xr-font-color2);
+}
+
+.xr-section-summary-in + label:before {
+  display: inline-block;
+  content: "►";
+  font-size: 11px;
+  width: 15px;
+  text-align: center;
+}
+
+.xr-section-summary-in:disabled + label:before {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-summary-in:checked + label:before {
+  content: "▼";
+}
+
+.xr-section-summary-in:checked + label > span {
+  display: none;
+}
+
+.xr-section-summary,
+.xr-section-inline-details,
+.xr-group-box-contents > label {
+  padding-top: 4px;
+}
+
+.xr-section-inline-details {
+  grid-column: 2 / -1;
+}
+
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
+.xr-section-details {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  margin-bottom: 5px;
+}
+
+.xr-section-summary-in ~ .xr-section-details {
+  display: none;
+}
+
+.xr-section-summary-in:checked ~ .xr-section-details {
+  display: contents;
+}
+
+.xr-children {
+  display: inline-grid;
+  grid-template-columns: 100%;
+  grid-column: 1 / -1;
+  padding-top: 4px;
+}
+
+.xr-group-box {
+  display: inline-grid;
+  grid-template-columns: 0px 30px auto;
+}
+
+.xr-group-box-vline {
+  grid-column-start: 1;
+  border-right: 0.2em solid;
+  border-color: var(--xr-border-color);
+  width: 0px;
+}
+
+.xr-group-box-hline {
+  grid-column-start: 2;
+  grid-row-start: 1;
+  height: 1em;
+  width: 26px;
+  border-bottom: 0.2em solid;
+  border-color: var(--xr-border-color);
+}
+
+.xr-group-box-contents {
+  grid-column-start: 3;
+  padding-bottom: 4px;
+}
+
+.xr-group-box-contents > label::before {
+  content: "📂";
+  padding-right: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label::before {
+  content: "📁";
+}
+
+.xr-group-box-contents > input:checked + label {
+  padding-bottom: 0px;
+}
+
+.xr-group-box-contents > input:checked ~ .xr-sections {
+  display: none;
+}
+
+.xr-group-box-contents > input + label > span {
+  display: none;
+}
+
+.xr-group-box-ellipsis {
+  font-size: 1.4em;
+  font-weight: 900;
+  color: var(--xr-font-color2);
+  letter-spacing: 0.15em;
+  cursor: default;
+}
+
+.xr-array-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px auto;
+}
+
+.xr-array-wrap > label {
+  grid-column: 1;
+  vertical-align: top;
+}
+
+.xr-preview {
+  color: var(--xr-font-color3);
+}
+
+.xr-array-preview,
+.xr-array-data {
+  padding: 0 5px !important;
+  grid-column: 2;
+}
+
+.xr-array-data,
+.xr-array-in:checked ~ .xr-array-preview {
+  display: none;
+}
+
+.xr-array-in:checked ~ .xr-array-data,
+.xr-array-preview {
+  display: inline-block;
+}
+
+.xr-dim-list {
+  display: inline-block !important;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.xr-dim-list li {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.xr-dim-list:before {
+  content: "(";
+}
+
+.xr-dim-list:after {
+  content: ")";
+}
+
+.xr-dim-list li:not(:last-child):after {
+  content: ",";
+  padding-right: 5px;
+}
+
+.xr-has-index {
+  font-weight: bold;
+}
+
+.xr-var-list,
+.xr-var-item {
+  display: contents;
+}
+
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
+.xr-var-item > div,
+.xr-var-item label,
+.xr-var-item > .xr-var-name span {
+  background-color: var(--xr-background-color-row-even);
+  border-color: var(--xr-background-color-row-odd);
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.xr-var-item > .xr-var-name:hover span {
+  padding-right: 5px;
+}
+
+.xr-var-list > li:nth-child(odd) > div,
+.xr-var-list > li:nth-child(odd) > label,
+.xr-var-list > li:nth-child(odd) > .xr-var-name span {
+  background-color: var(--xr-background-color-row-odd);
+  border-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-name {
+  grid-column: 1;
+}
+
+.xr-var-dims {
+  grid-column: 2;
+}
+
+.xr-var-dtype {
+  grid-column: 3;
+  text-align: right;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-preview {
+  grid-column: 4;
+}
+
+.xr-index-preview {
+  grid-column: 2 / 5;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-name,
+.xr-var-dims,
+.xr-var-dtype,
+.xr-preview,
+.xr-attrs dt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.xr-var-name:hover,
+.xr-var-dims:hover,
+.xr-var-dtype:hover,
+.xr-attrs dt:hover {
+  overflow: visible;
+  width: auto;
+  z-index: 1;
+}
+
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  display: none;
+  border-top: 2px dotted var(--xr-background-color);
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
+}
+
+.xr-var-attrs-in + label,
+.xr-var-data-in + label,
+.xr-index-data-in + label {
+  padding: 0 1px;
+}
+
+.xr-var-attrs-in:checked ~ .xr-var-attrs,
+.xr-var-data-in:checked ~ .xr-var-data,
+.xr-index-data-in:checked ~ .xr-index-data {
+  display: block;
+}
+
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
+.xr-var-data > table {
+  float: right;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre,
+.xr-var-data > table > tbody > tr {
+  background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
+}
+
+.xr-var-name span,
+.xr-var-data,
+.xr-index-name div,
+.xr-index-data,
+.xr-attrs {
+  padding-left: 25px !important;
+}
+
+.xr-attrs,
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  grid-column: 1 / -1;
+}
+
+dl.xr-attrs {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 125px auto;
+}
+
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
+.xr-attrs dt,
+.xr-attrs dd {
+  padding: 0;
+  margin: 0;
+  float: left;
+  padding-right: 10px;
+  width: auto;
+}
+
+.xr-attrs dt {
+  font-weight: normal;
+  grid-column: 1;
+  color: var(--xr-font-color2);
+}
+
+.xr-attrs dt:hover span {
+  display: inline-block;
+  background: var(--xr-row-color, var(--xr-background-color));
+  padding-right: 10px;
+}
+
+.xr-attrs dd {
+  grid-column: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.xr-icon-database,
+.xr-icon-file-text2,
+.xr-no-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.5em !important;
+  stroke-width: 0;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.xr-var-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-var-data-in:checked + label > .xr-icon-database,
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
+  color: var(--xr-font-color0);
+  filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
+  stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
+}
+</style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 883MB
+Dimensions:                              (time: 10958, depth_half: 73,
+                                          cell: 12, level_full: 90,
+                                          soil_depth_water_level: 5,
+                                          depth_full: 72, level_half: 91,
+                                          soil_depth_energy_level: 5, crs: 1)
+Coordinates:
+  * time                                 (time) datetime64[ns] 88kB 2020-01-0...
+  * depth_half                           (depth_half) float32 292B 0.0 ... 5....
+  * level_full                           (level_full) int32 360B 1 2 3 ... 89 90
+  * soil_depth_water_level               (soil_depth_water_level) float32 20B ...
+  * depth_full                           (depth_full) float32 288B 1.0 ... 5....
+  * level_half                           (level_half) int32 364B 1 2 3 ... 90 91
+  * soil_depth_energy_level              (soil_depth_energy_level) float32 20B ...
+  * crs                                  (crs) float32 4B nan
+Dimensions without coordinates: cell
+Data variables: (12/103)
+    A_tracer_v_to                        (time, depth_half, cell) float32 38MB ...
+    FrshFlux_IceSalt                     (time, cell) float32 526kB ...
+    FrshFlux_TotalIce                    (time, cell) float32 526kB ...
+    Qbot                                 (time, cell) float32 526kB ...
+    Qtop                                 (time, cell) float32 526kB ...
+    Wind_Speed_10m                       (time, cell) float32 526kB ...
+    ...                                   ...
+    vas                                  (time, cell) float32 526kB ...
+    w                                    (time, depth_half, cell) float32 38MB ...
+    wa_phy                               (time, level_half, cell) float32 48MB ...
+    zg                                   (level_full, cell) float32 4kB ...
+    zghalf                               (level_half, cell) float32 4kB ...
+    zos                                  (time, cell) float32 526kB ...</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-914b4431-a91b-4cf7-b346-2af9d1e2c07b' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-914b4431-a91b-4cf7-b346-2af9d1e2c07b' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 10958</li><li><span class='xr-has-index'>depth_half</span>: 73</li><li><span>cell</span>: 12</li><li><span class='xr-has-index'>level_full</span>: 90</li><li><span class='xr-has-index'>soil_depth_water_level</span>: 5</li><li><span class='xr-has-index'>depth_full</span>: 72</li><li><span class='xr-has-index'>level_half</span>: 91</li><li><span class='xr-has-index'>soil_depth_energy_level</span>: 5</li><li><span class='xr-has-index'>crs</span>: 1</li></ul></div></li><li class='xr-section-item'><input id='section-83ccae60-ca33-4b32-942c-af9ac4b988a7' class='xr-section-summary-in' type='checkbox' checked /><label for='section-83ccae60-ca33-4b32-942c-af9ac4b988a7' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(8)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-82eb7858-251e-43a3-9a67-4e1bfe81d9b0' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-82eb7858-251e-43a3-9a67-4e1bfe81d9b0' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-2e5780dd-1b96-4dfd-bd53-715c7948fed1' class='xr-all-data-in' type='checkbox'><label for='data-all-2e5780dd-1b96-4dfd-bd53-715c7948fed1' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[ns]</div><div class='xr-var-preview xr-preview'>2020-01-02 ... 2050-01-01</div><input id='attrs-31fac25a-1215-4781-a1a7-4b736b00ba54' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-31fac25a-1215-4781-a1a7-4b736b00ba54' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-9391e173-fffb-4a82-9740-eedf011261d2' class='xr-var-data-in' type='checkbox'><label for='data-9391e173-fffb-4a82-9740-eedf011261d2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>T</dd></dl></div><div class='xr-var-data'><pre>array([&#x27;2020-01-02T00:00:00.000000000&#x27;, &#x27;2020-01-03T00:00:00.000000000&#x27;,
+       &#x27;2020-01-04T00:00:00.000000000&#x27;, ..., &#x27;2049-12-30T00:00:00.000000000&#x27;,
+       &#x27;2049-12-31T00:00:00.000000000&#x27;, &#x27;2050-01-01T00:00:00.000000000&#x27;],
+      shape=(10958,), dtype=&#x27;datetime64[ns]&#x27;)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>depth_half</span></div><div class='xr-var-dims'>(depth_half)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>0.0 2.0 4.2 ... 5.681e+03 5.951e+03</div><input id='attrs-0dd6c7bf-2175-470f-bb62-b1f31e2b7ecd' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-0dd6c7bf-2175-470f-bb62-b1f31e2b7ecd' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6b514d47-5988-4659-b82a-8d16d8628b26' class='xr-var-data-in' type='checkbox'><label for='data-6b514d47-5988-4659-b82a-8d16d8628b26' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>Z</dd><dt><span>long_name</span></dt><dd>depth_below_sea</dd><dt><span>positive</span></dt><dd>down</dd><dt><span>standard_name</span></dt><dd>depth</dd><dt><span>units</span></dt><dd>m</dd></dl></div><div class='xr-var-data'><pre>array([0.0000e+00, 2.0000e+00, 4.2000e+00, 6.7000e+00, 9.5000e+00, 1.2600e+01,
+       1.6100e+01, 2.0000e+01, 2.4400e+01, 2.9300e+01, 3.4700e+01, 4.0600e+01,
+       4.7000e+01, 5.4100e+01, 6.1800e+01, 7.0200e+01, 7.9400e+01, 8.9500e+01,
+       1.0050e+02, 1.1250e+02, 1.2570e+02, 1.4010e+02, 1.5580e+02, 1.7290e+02,
+       1.9160e+02, 2.1200e+02, 2.3430e+02, 2.5860e+02, 2.8510e+02, 3.1400e+02,
+       3.4550e+02, 3.7980e+02, 4.1710e+02, 4.5770e+02, 5.0080e+02, 5.4610e+02,
+       5.9290e+02, 6.4130e+02, 6.9130e+02, 7.4300e+02, 7.9640e+02, 8.5160e+02,
+       9.0860e+02, 9.6750e+02, 1.0283e+03, 1.0912e+03, 1.1578e+03, 1.2304e+03,
+       1.3110e+03, 1.4016e+03, 1.5018e+03, 1.6118e+03, 1.7321e+03, 1.8608e+03,
+       1.9982e+03, 2.1446e+03, 2.3003e+03, 2.4655e+03, 2.6403e+03, 2.8247e+03,
+       3.0188e+03, 3.2224e+03, 3.4353e+03, 3.6572e+03, 3.8877e+03, 4.1262e+03,
+       4.3721e+03, 4.6245e+03, 4.8826e+03, 5.1454e+03, 5.4118e+03, 5.6807e+03,
+       5.9508e+03], dtype=float32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>level_full</span></div><div class='xr-var-dims'>(level_full)</div><div class='xr-var-dtype'>int32</div><div class='xr-var-preview xr-preview'>1 2 3 4 5 6 7 ... 85 86 87 88 89 90</div><input id='attrs-8c912e7e-e64d-4525-b544-464b5a6aa82b' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-8c912e7e-e64d-4525-b544-464b5a6aa82b' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-06a3c1e4-91c3-4daf-811d-b6201a345aab' class='xr-var-data-in' type='checkbox'><label for='data-06a3c1e4-91c3-4daf-811d-b6201a345aab' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>Z</dd><dt><span>long_name</span></dt><dd>generalized_height</dd><dt><span>positive</span></dt><dd>down</dd><dt><span>standard_name</span></dt><dd>height</dd></dl></div><div class='xr-var-data'><pre>array([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+       19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36,
+       37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+       55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
+       73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90],
+      dtype=int32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>soil_depth_water_level</span></div><div class='xr-var-dims'>(soil_depth_water_level)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>0.0325 0.192 0.7755 2.683 6.984</div><input id='attrs-0bfb33b5-5c25-45f9-b7ea-68dcc1d4b8a4' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-0bfb33b5-5c25-45f9-b7ea-68dcc1d4b8a4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6ba3d296-2bf4-40c6-8ad4-60e37d86360e' class='xr-var-data-in' type='checkbox'><label for='data-6ba3d296-2bf4-40c6-8ad4-60e37d86360e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>Z</dd><dt><span>long_name</span></dt><dd>depth_below_land</dd><dt><span>positive</span></dt><dd>down</dd><dt><span>units</span></dt><dd>m</dd></dl></div><div class='xr-var-data'><pre>array([0.0325, 0.192 , 0.7755, 2.683 , 6.984 ], dtype=float32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>depth_full</span></div><div class='xr-var-dims'>(depth_full)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>1.0 3.1 ... 5.546e+03 5.816e+03</div><input id='attrs-963d9d33-3d96-4a44-aa41-79666455251a' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-963d9d33-3d96-4a44-aa41-79666455251a' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-d8ce1c74-1039-4b21-8f22-60c036693a93' class='xr-var-data-in' type='checkbox'><label for='data-d8ce1c74-1039-4b21-8f22-60c036693a93' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>Z</dd><dt><span>long_name</span></dt><dd>depth_below_sea</dd><dt><span>positive</span></dt><dd>down</dd><dt><span>standard_name</span></dt><dd>depth</dd><dt><span>units</span></dt><dd>m</dd></dl></div><div class='xr-var-data'><pre>array([1.00000e+00, 3.10000e+00, 5.45000e+00, 8.10000e+00, 1.10500e+01,
+       1.43500e+01, 1.80500e+01, 2.22000e+01, 2.68500e+01, 3.20000e+01,
+       3.76500e+01, 4.38000e+01, 5.05500e+01, 5.79500e+01, 6.60000e+01,
+       7.48000e+01, 8.44500e+01, 9.50000e+01, 1.06500e+02, 1.19100e+02,
+       1.32900e+02, 1.47950e+02, 1.64350e+02, 1.82250e+02, 2.01800e+02,
+       2.23150e+02, 2.46450e+02, 2.71850e+02, 2.99550e+02, 3.29750e+02,
+       3.62650e+02, 3.98450e+02, 4.37400e+02, 4.79250e+02, 5.23450e+02,
+       5.69500e+02, 6.17100e+02, 6.66300e+02, 7.17150e+02, 7.69700e+02,
+       8.24000e+02, 8.80100e+02, 9.38050e+02, 9.97900e+02, 1.05975e+03,
+       1.12450e+03, 1.19410e+03, 1.27070e+03, 1.35630e+03, 1.45170e+03,
+       1.55680e+03, 1.67195e+03, 1.79645e+03, 1.92950e+03, 2.07140e+03,
+       2.22245e+03, 2.38290e+03, 2.55290e+03, 2.73250e+03, 2.92175e+03,
+       3.12060e+03, 3.32885e+03, 3.54625e+03, 3.77245e+03, 4.00695e+03,
+       4.24915e+03, 4.49830e+03, 4.75355e+03, 5.01400e+03, 5.27860e+03,
+       5.54625e+03, 5.81575e+03], dtype=float32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>level_half</span></div><div class='xr-var-dims'>(level_half)</div><div class='xr-var-dtype'>int32</div><div class='xr-var-preview xr-preview'>1 2 3 4 5 6 7 ... 86 87 88 89 90 91</div><input id='attrs-d4378672-ed62-42fd-8260-dc49d11a2cdd' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-d4378672-ed62-42fd-8260-dc49d11a2cdd' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-77b33cf8-0ff6-48d1-895f-e0bbe975268c' class='xr-var-data-in' type='checkbox'><label for='data-77b33cf8-0ff6-48d1-895f-e0bbe975268c' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>Z</dd><dt><span>long_name</span></dt><dd>generalized_height</dd><dt><span>positive</span></dt><dd>down</dd><dt><span>standard_name</span></dt><dd>height</dd></dl></div><div class='xr-var-data'><pre>array([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+       19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36,
+       37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+       55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
+       73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90,
+       91], dtype=int32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>soil_depth_energy_level</span></div><div class='xr-var-dims'>(soil_depth_energy_level)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>0.0325 0.192 0.7755 2.683 6.984</div><input id='attrs-d2a8f655-12f9-4e2a-8375-e428a48037aa' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-d2a8f655-12f9-4e2a-8375-e428a48037aa' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0f6cfd21-3b70-4267-8d1f-2e37c5957d43' class='xr-var-data-in' type='checkbox'><label for='data-0f6cfd21-3b70-4267-8d1f-2e37c5957d43' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>axis</span></dt><dd>Z</dd><dt><span>long_name</span></dt><dd>depth_below_land</dd><dt><span>positive</span></dt><dd>down</dd><dt><span>units</span></dt><dd>m</dd></dl></div><div class='xr-var-data'><pre>array([0.0325, 0.192 , 0.7755, 2.683 , 6.984 ], dtype=float32)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>crs</span></div><div class='xr-var-dims'>(crs)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>nan</div><input id='attrs-62f7495f-8895-459f-83ff-e0c7e5c19950' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-62f7495f-8895-459f-83ff-e0c7e5c19950' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-2e5008cc-931b-4549-b9ea-f6c4c4d182ac' class='xr-var-data-in' type='checkbox'><label for='data-2e5008cc-931b-4549-b9ea-f6c4c4d182ac' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>grid_mapping_name</span></dt><dd>healpix</dd><dt><span>healpix_nside</span></dt><dd>1</dd><dt><span>healpix_order</span></dt><dd>nest</dd></dl></div><div class='xr-var-data'><pre>array([nan], dtype=float32)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-53107463-92b0-4b02-b94c-43e226c0ee2d' class='xr-section-summary-in' type='checkbox' /><label for='section-53107463-92b0-4b02-b94c-43e226c0ee2d' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(103)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-396ba927-3b8a-4021-8a3f-496c6f989e07' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-396ba927-3b8a-4021-8a3f-496c6f989e07' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-5b3274e7-b79b-490d-8d70-225e7f99a11f' class='xr-all-data-in' type='checkbox'><label for='data-all-5b3274e7-b79b-490d-8d70-225e7f99a11f' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>A_tracer_v_to</span></div><div class='xr-var-dims'>(time, depth_half, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-7ae3e518-41c5-4391-a2e7-9bfb55d6e224' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-7ae3e518-41c5-4391-a2e7-9bfb55d6e224' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ea7d12f5-6514-4c22-9122-ae2bf8bbc47e' class='xr-var-data-in' type='checkbox'><label for='data-ea7d12f5-6514-4c22-9122-ae2bf8bbc47e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>sea water vertical diffusivity</dd><dt><span>standard_name</span></dt><dd>ocean_vertical_diffusivity</dd><dt><span>units</span></dt><dd>m2 s-1</dd><dt><span>vgrid</span></dt><dd>depth_below_sea_half</dd></dl></div><div class='xr-var-data'><pre>[9599208 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>FrshFlux_IceSalt</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-ba2702be-20f5-400c-b057-ae090665984e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-ba2702be-20f5-400c-b057-ae090665984e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ce212158-e670-4097-8e79-97482dfad789' class='xr-var-data-in' type='checkbox'><label for='data-ce212158-e670-4097-8e79-97482dfad789' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Salt volume flux due to sea ice change</dd><dt><span>units</span></dt><dd>psu m s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>FrshFlux_TotalIce</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-46a28cad-4721-450c-a7cd-ecb924b6cc1c' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-46a28cad-4721-450c-a7cd-ecb924b6cc1c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0e24946d-ce72-4104-913e-37c8692fe6a4' class='xr-var-data-in' type='checkbox'><label for='data-0e24946d-ce72-4104-913e-37c8692fe6a4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Freshwater Flux due to Sea Ice Change</dd><dt><span>units</span></dt><dd>m s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>Qbot</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-b0fdc876-8de0-440c-973d-3d3d734046ee' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-b0fdc876-8de0-440c-973d-3d3d734046ee' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-1c2f71ff-854f-40c7-a46a-5015bb977c13' class='xr-var-data-in' type='checkbox'><label for='data-1c2f71ff-854f-40c7-a46a-5015bb977c13' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Conductive heat flux at ice-ocean interface</dd><dt><span>units</span></dt><dd>W/m^2</dd><dt><span>vgrid</span></dt><dd>generic_ice</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>Qtop</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-8285e751-d086-46c4-bf53-ab4bcfbff5f9' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-8285e751-d086-46c4-bf53-ab4bcfbff5f9' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-21de9aeb-ce58-4119-b41b-7c5a2a5cf7ee' class='xr-var-data-in' type='checkbox'><label for='data-21de9aeb-ce58-4119-b41b-7c5a2a5cf7ee' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Energy flux available for surface melting</dd><dt><span>units</span></dt><dd>W/m^2</dd><dt><span>vgrid</span></dt><dd>generic_ice</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>Wind_Speed_10m</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-5d2a7d07-d9ce-42d3-b90e-0f0cb291b13c' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5d2a7d07-d9ce-42d3-b90e-0f0cb291b13c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-852c3985-e647-47bb-81b0-cca54a51b9fa' class='xr-var-data-in' type='checkbox'><label for='data-852c3985-e647-47bb-81b0-cca54a51b9fa' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Wind Speed at 10m height</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_FrshFlux_Evaporation</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-eff61c64-be62-49ee-8ecb-53642d5180f9' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-eff61c64-be62-49ee-8ecb-53642d5180f9' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-de19638e-7fe0-4ae9-b93c-2bce77125176' class='xr-var-data-in' type='checkbox'><label for='data-de19638e-7fe0-4ae9-b93c-2bce77125176' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_FrshFlux_Precipitation</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-b62587b7-02aa-4b8e-96c4-8d50a4dceeff' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-b62587b7-02aa-4b8e-96c4-8d50a4dceeff' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-dda9fb0f-0a32-44f5-afa9-d1b57a9652e5' class='xr-var-data-in' type='checkbox'><label for='data-dda9fb0f-0a32-44f5-afa9-d1b57a9652e5' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_FrshFlux_Runoff</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-3d6f7e15-9d87-4845-b258-33e75af6115d' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-3d6f7e15-9d87-4845-b258-33e75af6115d' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-a604a349-4569-4cb0-b963-ed0e67ee80bb' class='xr-var-data-in' type='checkbox'><label for='data-a604a349-4569-4cb0-b963-ed0e67ee80bb' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_FrshFlux_SnowFall</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-e6c34493-1504-4ea7-bd2b-e2d590e32584' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-e6c34493-1504-4ea7-bd2b-e2d590e32584' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-8cc580cd-e83b-4af4-8568-b84d5e57d5be' class='xr-var-data-in' type='checkbox'><label for='data-8cc580cd-e83b-4af4-8568-b84d5e57d5be' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_HeatFlux_Latent</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-8ab7c90d-7f3f-45a7-901c-7d370e7e1c15' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-8ab7c90d-7f3f-45a7-901c-7d370e7e1c15' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-724871ee-6c0f-461f-98ba-30f1d96deaf0' class='xr-var-data-in' type='checkbox'><label for='data-724871ee-6c0f-461f-98ba-30f1d96deaf0' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>W/m2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_HeatFlux_LongWave</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-5fb876c7-2f40-433a-8231-5b7839d36df9' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5fb876c7-2f40-433a-8231-5b7839d36df9' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b609f039-7725-4d3b-80d8-22a69d10f72e' class='xr-var-data-in' type='checkbox'><label for='data-b609f039-7725-4d3b-80d8-22a69d10f72e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>W/m2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_HeatFlux_Sensible</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-cdf3ead7-1fa5-48d2-b545-d079155b5446' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-cdf3ead7-1fa5-48d2-b545-d079155b5446' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ebe47e4a-f3fb-4cd4-8258-2040fa5c09ea' class='xr-var-data-in' type='checkbox'><label for='data-ebe47e4a-f3fb-4cd4-8258-2040fa5c09ea' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>W/m2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_HeatFlux_ShortWave</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-f0a8e27c-40dc-465e-84a3-7e918ad9dcb3' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-f0a8e27c-40dc-465e-84a3-7e918ad9dcb3' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-fe2ee756-62c0-4d2e-8dac-62323c91be9b' class='xr-var-data-in' type='checkbox'><label for='data-fe2ee756-62c0-4d2e-8dac-62323c91be9b' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>W/m2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_HeatFlux_Total</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-abd72125-271e-4c70-a6e1-2a73fcb963bc' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-abd72125-271e-4c70-a6e1-2a73fcb963bc' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6967f453-268a-4ec1-b35d-87ca44d71f33' class='xr-var-data-in' type='checkbox'><label for='data-6967f453-268a-4ec1-b35d-87ca44d71f33' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>W/m2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_stress_x</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-50cdad56-5ef5-47b9-8966-e77015044323' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-50cdad56-5ef5-47b9-8966-e77015044323' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-5864145e-2c9b-4f54-bde3-36ab4c198394' class='xr-var-data-in' type='checkbox'><label for='data-5864145e-2c9b-4f54-bde3-36ab4c198394' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>Pa</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_stress_xw</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-b5736af5-91a9-4469-ad75-761a3ef095e7' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-b5736af5-91a9-4469-ad75-761a3ef095e7' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-332f38c7-79b3-44c6-b115-226eb85ac89e' class='xr-var-data-in' type='checkbox'><label for='data-332f38c7-79b3-44c6-b115-226eb85ac89e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>Pa</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_stress_y</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-afb8e67a-137c-4f74-b5c5-5fdc6c25c5c9' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-afb8e67a-137c-4f74-b5c5-5fdc6c25c5c9' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-57978230-2a60-4ef1-9a07-9a81e5cd5568' class='xr-var-data-in' type='checkbox'><label for='data-57978230-2a60-4ef1-9a07-9a81e5cd5568' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>Pa</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>atmos_fluxes_stress_yw</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-75d4cd25-da87-4429-a26d-7daafd57d14e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-75d4cd25-da87-4429-a26d-7daafd57d14e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-3addad50-b5c8-4fa5-bfdb-dbc76afb01d4' class='xr-var-data-in' type='checkbox'><label for='data-3addad50-b5c8-4fa5-bfdb-dbc76afb01d4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>Pa</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>cli</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-257693a1-95b4-4534-928a-21cc70d3c2a0' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-257693a1-95b4-4534-928a-21cc70d3c2a0' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c7f63ce9-5d38-45d7-bd5f-4f8e7bd37593' class='xr-var-data-in' type='checkbox'><label for='data-c7f63ce9-5d38-45d7-bd5f-4f8e7bd37593' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>specific cloud ice content</dd><dt><span>units</span></dt><dd>kg kg-1</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>clivi</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-86a13568-bb25-4829-9ceb-92a8ff358132' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-86a13568-bb25-4829-9ceb-92a8ff358132' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e9305cb8-0770-47e0-9fe7-fb16bd8ae226' class='xr-var-data-in' type='checkbox'><label for='data-e9305cb8-0770-47e0-9fe7-fb16bd8ae226' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertically integrated cloud ice</dd><dt><span>units</span></dt><dd>kg m-2</dd><dt><span>vgrid</span></dt><dd>atmosphere</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>cllvi</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-19a9076a-b8d8-4ebe-9642-ce06970a80d5' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-19a9076a-b8d8-4ebe-9642-ce06970a80d5' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-48e8cd6b-2de0-40dd-8563-c21c3bc6b3db' class='xr-var-data-in' type='checkbox'><label for='data-48e8cd6b-2de0-40dd-8563-c21c3bc6b3db' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertically integrated cloud water</dd><dt><span>units</span></dt><dd>kg m-2</dd><dt><span>vgrid</span></dt><dd>atmosphere</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>clw</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-63921e24-b8e9-4524-8176-d6c9d3f2b694' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-63921e24-b8e9-4524-8176-d6c9d3f2b694' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0d91450e-7b33-487b-be42-6db1aca940d0' class='xr-var-data-in' type='checkbox'><label for='data-0d91450e-7b33-487b-be42-6db1aca940d0' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>specific cloud water content</dd><dt><span>units</span></dt><dd>kg kg-1</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>conc</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-aca1b6de-bde6-41dd-98b4-09d34640be90' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-aca1b6de-bde6-41dd-98b4-09d34640be90' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-de20a733-1a7d-4a10-882e-1121502c80ae' class='xr-var-data-in' type='checkbox'><label for='data-de20a733-1a7d-4a10-882e-1121502c80ae' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>ice concentration in each ice class</dd><dt><span>vgrid</span></dt><dd>generic_ice</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>delhi</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-48a92829-dfec-42d2-934f-375583ec5a2c' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-48a92829-dfec-42d2-934f-375583ec5a2c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-d8f41724-0150-4881-9650-a0b375e1a680' class='xr-var-data-in' type='checkbox'><label for='data-d8f41724-0150-4881-9650-a0b375e1a680' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Change in ice mean thickness due to thermodynamic effects</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>generic_ice</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>dzghalf</span></div><div class='xr-var-dims'>(level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-d6aa536a-b858-4ede-b37c-9b1cb44698d1' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-d6aa536a-b858-4ede-b37c-9b1cb44698d1' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-4198c170-3a33-4738-88b1-f7969579cde0' class='xr-var-data-in' type='checkbox'><label for='data-4198c170-3a33-4738-88b1-f7969579cde0' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>vertical extent of model full layer</dd><dt><span>standard_name</span></dt><dd>cell_thickness</dd><dt><span>units</span></dt><dd>m</dd></dl></div><div class='xr-var-data'><pre>[1080 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>heatOceI</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-fa61de31-4722-4ef2-b8d9-727790b630b5' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-fa61de31-4722-4ef2-b8d9-727790b630b5' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-92514c41-4c56-494b-847a-f116b42a8926' class='xr-var-data-in' type='checkbox'><label for='data-92514c41-4c56-494b-847a-f116b42a8926' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Heat flux to ocean from the ice growth</dd><dt><span>units</span></dt><dd>W/m^2</dd><dt><span>vgrid</span></dt><dd>generic_ice</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>heatOceW</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-56e237da-b58b-451c-b894-a1852d805069' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-56e237da-b58b-451c-b894-a1852d805069' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-55a39749-0bd2-43e3-b1aa-65604707508b' class='xr-var-data-in' type='checkbox'><label for='data-55a39749-0bd2-43e3-b1aa-65604707508b' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Heat flux to ocean from the atmosphere</dd><dt><span>units</span></dt><dd>W/m^2</dd><dt><span>vgrid</span></dt><dd>generic_ice</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>heat_content_seaice</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-9a08e4bb-3b4b-452c-b215-fa7d0ac2682b' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-9a08e4bb-3b4b-452c-b215-fa7d0ac2682b' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-15ac03fa-8f28-445f-89dc-3f2589a99d5f' class='xr-var-data-in' type='checkbox'><label for='data-15ac03fa-8f28-445f-89dc-3f2589a99d5f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>heat_content_snow</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-e06573be-c480-4ec6-976d-a2cc35eb5de4' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-e06573be-c480-4ec6-976d-a2cc35eb5de4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c755b9e2-2a41-41b6-bd75-eeaa110ef87d' class='xr-var-data-in' type='checkbox'><label for='data-c755b9e2-2a41-41b6-bd75-eeaa110ef87d' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>heat_content_total</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-f32efb3a-4561-4645-a0c8-27551183692e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-f32efb3a-4561-4645-a0c8-27551183692e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-87985202-a402-4dae-99cf-940309bdc593' class='xr-var-data-in' type='checkbox'><label for='data-87985202-a402-4dae-99cf-940309bdc593' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hfls</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-31f63469-012c-4863-9d33-917285374b4b' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-31f63469-012c-4863-9d33-917285374b4b' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-1d77da0e-5ab7-462e-8087-c5585e50fc63' class='xr-var-data-in' type='checkbox'><label for='data-1d77da0e-5ab7-462e-8087-c5585e50fc63' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>latent heat flux</dd><dt><span>standard_name</span></dt><dd>surface_downward_latent_heat_flux</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hfss</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-228749bb-b280-4117-966a-669bc33e39a6' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-228749bb-b280-4117-966a-669bc33e39a6' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-5268ca77-0289-4979-b489-1ddb7da1e9c4' class='xr-var-data-in' type='checkbox'><label for='data-5268ca77-0289-4979-b489-1ddb7da1e9c4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>sensible heat flux</dd><dt><span>standard_name</span></dt><dd>surface_downward_sensible_heat_flux</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hi</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-c3f09056-242e-43e4-83b2-dcfb1424515e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-c3f09056-242e-43e4-83b2-dcfb1424515e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-181afc67-0a1c-4267-9855-1ad306942eb4' class='xr-var-data-in' type='checkbox'><label for='data-181afc67-0a1c-4267-9855-1ad306942eb4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>ice thickness</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>generic_ice</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hs</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-1df778ea-084c-4d51-8ac9-733b9d0552cb' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-1df778ea-084c-4d51-8ac9-733b9d0552cb' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-11cad44c-e9ca-4446-8c0f-030b77b0ee99' class='xr-var-data-in' type='checkbox'><label for='data-11cad44c-e9ca-4446-8c0f-030b77b0ee99' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>snow thickness</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>generic_ice</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hus</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-9fa298f9-523f-4f94-a299-7bae03404620' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-9fa298f9-523f-4f94-a299-7bae03404620' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-9a591bca-97fe-4d5f-9e35-57888d68c37f' class='xr-var-data-in' type='checkbox'><label for='data-9a591bca-97fe-4d5f-9e35-57888d68c37f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Specific humidity</dd><dt><span>standard_name</span></dt><dd>specific_humidity</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hydro_canopy_cond_limited_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-6a659bb7-cd8d-47be-bd65-888438b81295' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-6a659bb7-cd8d-47be-bd65-888438b81295' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-8fd23373-1b6b-4d5a-942f-4e0df8517f4a' class='xr-var-data-in' type='checkbox'><label for='data-8fd23373-1b6b-4d5a-942f-4e0df8517f4a' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hydro_discharge_ocean_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-98dc0bc5-dd75-4f67-a1bb-a5f987551079' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-98dc0bc5-dd75-4f67-a1bb-a5f987551079' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-560f386b-b73e-452e-beef-67830e5de8d4' class='xr-var-data-in' type='checkbox'><label for='data-560f386b-b73e-452e-beef-67830e5de8d4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>m3 s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hydro_drainage_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-24040730-73e4-4316-953a-a9545f1e17a0' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-24040730-73e4-4316-953a-a9545f1e17a0' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-153aa2d6-912c-4d64-a0fe-caf6fb754d46' class='xr-var-data-in' type='checkbox'><label for='data-153aa2d6-912c-4d64-a0fe-caf6fb754d46' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>units</span></dt><dd>kg m-2 s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hydro_ice_soil_sl_box</span></div><div class='xr-var-dims'>(time, soil_depth_water_level, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-7421c06f-a127-4883-9ebd-35445c61854d' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-7421c06f-a127-4883-9ebd-35445c61854d' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-2753cab4-acf9-4d2d-ac22-11fdad59d022' class='xr-var-data-in' type='checkbox'><label for='data-2753cab4-acf9-4d2d-ac22-11fdad59d022' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Ice content in soil layers</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>soil_depth_water</dd></dl></div><div class='xr-var-data'><pre>[657480 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hydro_runoff_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-c8d5f757-30f8-4347-a317-f73844f0eef9' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-c8d5f757-30f8-4347-a317-f73844f0eef9' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-92a19d5e-c70c-4925-9571-96d55c5cc3c5' class='xr-var-data-in' type='checkbox'><label for='data-92a19d5e-c70c-4925-9571-96d55c5cc3c5' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>surface runoff</dd><dt><span>units</span></dt><dd>kg m-2 s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hydro_snow_soil_dens_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-be662ce1-4067-4318-b0ef-c87c5f0934fe' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-be662ce1-4067-4318-b0ef-c87c5f0934fe' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e50d38c2-b17a-461b-aa99-478786ffc70d' class='xr-var-data-in' type='checkbox'><label for='data-e50d38c2-b17a-461b-aa99-478786ffc70d' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Density of snow on soil</dd><dt><span>units</span></dt><dd>kg m-3</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hydro_transpiration_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-93f8ccc8-cefd-4e3e-a01d-3fbc60c6a2b4' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-93f8ccc8-cefd-4e3e-a01d-3fbc60c6a2b4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ad43b68a-f79f-4270-8d47-942645940d84' class='xr-var-data-in' type='checkbox'><label for='data-ad43b68a-f79f-4270-8d47-942645940d84' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Transpiration from surface</dd><dt><span>units</span></dt><dd>kg m-2 s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hydro_weq_snow_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-2525049e-ed2a-46b3-bad4-640ae9d61ac2' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-2525049e-ed2a-46b3-bad4-640ae9d61ac2' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-5c6f048b-dd95-445f-8c40-eb37d7cc1a15' class='xr-var-data-in' type='checkbox'><label for='data-5c6f048b-dd95-445f-8c40-eb37d7cc1a15' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Water content of snow reservoir on surface</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>hydro_wtr_soil_sl_box</span></div><div class='xr-var-dims'>(time, soil_depth_water_level, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-99e73921-265b-42cd-bce0-7903b6b9ffe7' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-99e73921-265b-42cd-bce0-7903b6b9ffe7' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e8113ba8-2a6a-4574-883e-bcb792a6be49' class='xr-var-data-in' type='checkbox'><label for='data-e8113ba8-2a6a-4574-883e-bcb792a6be49' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Water content in soil layers</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>soil_depth_water</dd></dl></div><div class='xr-var-data'><pre>[657480 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>ice_u</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-dc87a41d-9991-476e-b118-7b0503c233b3' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-dc87a41d-9991-476e-b118-7b0503c233b3' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-3c795485-4d4f-42aa-8d40-aaaa455621f3' class='xr-var-data-in' type='checkbox'><label for='data-3c795485-4d4f-42aa-8d40-aaaa455621f3' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>zonal velocity</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>ice_v</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-5e69a7da-ae47-4999-abff-e9d095d6166e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5e69a7da-ae47-4999-abff-e9d095d6166e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-7eebe704-1cda-413d-a7b4-3574ea1e4488' class='xr-var-data-in' type='checkbox'><label for='data-7eebe704-1cda-413d-a7b4-3574ea1e4488' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>meridional velocity</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>mlotst</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-301ef7c7-2d8e-42cd-8e09-766b26929415' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-301ef7c7-2d8e-42cd-8e09-766b26929415' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-95615813-0787-421a-9dd6-44d74182699e' class='xr-var-data-in' type='checkbox'><label for='data-95615813-0787-421a-9dd6-44d74182699e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>standard_name</span></dt><dd>ocean_mixed_layer_thickness_defined_by_sigma_t</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>newice</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-df752819-b47d-4fd2-be00-de6ceb5200e8' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-df752819-b47d-4fd2-be00-de6ceb5200e8' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-de572b8d-e814-41bf-9371-2a08467298ce' class='xr-var-data-in' type='checkbox'><label for='data-de572b8d-e814-41bf-9371-2a08467298ce' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>new ice growth in open water</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>ocean_fraction_depth_full</span></div><div class='xr-var-dims'>(depth_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-8a010b7f-0c4d-4efd-b0e2-d54510d0325f' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-8a010b7f-0c4d-4efd-b0e2-d54510d0325f' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-3c491b60-7c08-4605-b9c6-aaa4dcde1ab9' class='xr-var-data-in' type='checkbox'><label for='data-3c491b60-7c08-4605-b9c6-aaa4dcde1ab9' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>fraction of cell covered by ocean</dd><dt><span>standard_name</span></dt><dd>ocean_area_fraction</dd></dl></div><div class='xr-var-data'><pre>[864 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>ocean_fraction_depth_half</span></div><div class='xr-var-dims'>(depth_half, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-e12bb438-4971-442c-a532-75fb70be3544' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-e12bb438-4971-442c-a532-75fb70be3544' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-cfadc7a0-eefc-4ccf-9abd-cfa93036f8a4' class='xr-var-data-in' type='checkbox'><label for='data-cfadc7a0-eefc-4ccf-9abd-cfa93036f8a4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>fraction of cell covered by ocean</dd><dt><span>standard_name</span></dt><dd>ocean_area_fraction</dd></dl></div><div class='xr-var-data'><pre>[876 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>ocean_fraction_surface</span></div><div class='xr-var-dims'>(cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-1a114f38-76bc-4839-8087-378fe0d34d1a' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-1a114f38-76bc-4839-8087-378fe0d34d1a' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-44c25827-1f52-411e-b181-181f5f325b34' class='xr-var-data-in' type='checkbox'><label for='data-44c25827-1f52-411e-b181-181f5f325b34' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>fraction of cell covered by ocean</dd><dt><span>standard_name</span></dt><dd>ocean_area_fraction</dd></dl></div><div class='xr-var-data'><pre>[12 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>pfull</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-86b4f51a-b506-4d4a-bddd-4295b875db4d' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-86b4f51a-b506-4d4a-bddd-4295b875db4d' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-42c892dd-ae93-4f84-9c08-a1645b1a2fda' class='xr-var-data-in' type='checkbox'><label for='data-42c892dd-ae93-4f84-9c08-a1645b1a2fda' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>standard_name</span></dt><dd>air_pressure</dd><dt><span>units</span></dt><dd>Pa</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>phalf</span></div><div class='xr-var-dims'>(time, level_half, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-57428ca8-9754-4980-ada2-7bd1a6dda514' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-57428ca8-9754-4980-ada2-7bd1a6dda514' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-2d171de6-be8b-4454-8259-ad196e9033db' class='xr-var-data-in' type='checkbox'><label for='data-2d171de6-be8b-4454-8259-ad196e9033db' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>standard_name</span></dt><dd>air_pressure</dd><dt><span>units</span></dt><dd>Pa</dd><dt><span>vgrid</span></dt><dd>reference_half</dd></dl></div><div class='xr-var-data'><pre>[11966136 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>pr</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-4fdcece6-9c2d-4b89-a14a-7ed6e7a42342' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-4fdcece6-9c2d-4b89-a14a-7ed6e7a42342' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e58dff28-7850-4311-9264-fc42f882b880' class='xr-var-data-in' type='checkbox'><label for='data-e58dff28-7850-4311-9264-fc42f882b880' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>precipitation flux</dd><dt><span>units</span></dt><dd>kg m-2 s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>pres_msl</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-79e4d76e-2943-45bc-9820-5532ec78d24d' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-79e4d76e-2943-45bc-9820-5532ec78d24d' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-4ab9f9e6-0599-4cfb-8dd5-2b8a4e79b822' class='xr-var-data-in' type='checkbox'><label for='data-4ab9f9e6-0599-4cfb-8dd5-2b8a4e79b822' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>mean sea level pressure</dd><dt><span>units</span></dt><dd>Pa</dd><dt><span>vgrid</span></dt><dd>meansea</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>pres_sfc</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-3c3e8bc1-cee6-4798-ab8f-41f753ce9f1e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-3c3e8bc1-cee6-4798-ab8f-41f753ce9f1e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b5fc2456-04f7-482a-ac34-c3a0ddcd0eed' class='xr-var-data-in' type='checkbox'><label for='data-b5fc2456-04f7-482a-ac34-c3a0ddcd0eed' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>surface pressure</dd><dt><span>standard_name</span></dt><dd>surface_air_pressure</dd><dt><span>units</span></dt><dd>Pa</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>prls</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-c12042ef-4608-464c-aa41-485c267563de' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-c12042ef-4608-464c-aa41-485c267563de' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-dc1ab5c5-84aa-400a-b5cf-0b1df5fe1eaa' class='xr-var-data-in' type='checkbox'><label for='data-dc1ab5c5-84aa-400a-b5cf-0b1df5fe1eaa' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>prw</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-3a7bba0d-eb4e-40b1-966e-3223049b0224' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-3a7bba0d-eb4e-40b1-966e-3223049b0224' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-acc38087-10e7-4cb5-bfb9-0b5a5dba6faa' class='xr-var-data-in' type='checkbox'><label for='data-acc38087-10e7-4cb5-bfb9-0b5a5dba6faa' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertically integrated water vapour</dd><dt><span>units</span></dt><dd>kg m-2</dd><dt><span>vgrid</span></dt><dd>atmosphere</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>qg</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-92a5c135-5198-473e-97d5-b7b694141028' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-92a5c135-5198-473e-97d5-b7b694141028' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-2b4f7f61-7547-4c4e-9c72-09964907afcc' class='xr-var-data-in' type='checkbox'><label for='data-2b4f7f61-7547-4c4e-9c72-09964907afcc' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>specific graupel content</dd><dt><span>units</span></dt><dd>kg kg-1</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>qgvi</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-35597c7e-2e9b-4952-b3cb-99769887e612' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-35597c7e-2e9b-4952-b3cb-99769887e612' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-13b90e03-dc1b-4f10-97af-43d1803e2cdd' class='xr-var-data-in' type='checkbox'><label for='data-13b90e03-dc1b-4f10-97af-43d1803e2cdd' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertically integrated graupel</dd><dt><span>units</span></dt><dd>kg m-2</dd><dt><span>vgrid</span></dt><dd>atmosphere</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>qr</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-26eadcbc-29ac-4355-be5d-fd080c01f8a8' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-26eadcbc-29ac-4355-be5d-fd080c01f8a8' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-f27fb0a4-8e4f-4926-84b1-d42f385ca961' class='xr-var-data-in' type='checkbox'><label for='data-f27fb0a4-8e4f-4926-84b1-d42f385ca961' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>specific rain content</dd><dt><span>units</span></dt><dd>kg kg-1</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>qrvi</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-0472730c-16f5-4520-a958-3948aef4b8f1' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-0472730c-16f5-4520-a958-3948aef4b8f1' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-99941060-e931-4e15-8e55-38cfb3ca9096' class='xr-var-data-in' type='checkbox'><label for='data-99941060-e931-4e15-8e55-38cfb3ca9096' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertically integrated rain</dd><dt><span>units</span></dt><dd>kg m-2</dd><dt><span>vgrid</span></dt><dd>atmosphere</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>qs</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-af186b7b-5e5d-470e-a1e9-8d6c98a29082' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-af186b7b-5e5d-470e-a1e9-8d6c98a29082' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c3ba80a4-1793-481f-aee4-d45dd6838c54' class='xr-var-data-in' type='checkbox'><label for='data-c3ba80a4-1793-481f-aee4-d45dd6838c54' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>specific snow content</dd><dt><span>units</span></dt><dd>kg kg-1</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>qsvi</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-fdc3a702-38ed-4643-8b5c-ff80e50b19ac' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-fdc3a702-38ed-4643-8b5c-ff80e50b19ac' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-4c425a5f-b9b8-460e-a41d-af46676d18cf' class='xr-var-data-in' type='checkbox'><label for='data-4c425a5f-b9b8-460e-a41d-af46676d18cf' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertically integrated snow</dd><dt><span>units</span></dt><dd>kg m-2</dd><dt><span>vgrid</span></dt><dd>atmosphere</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>qv2m</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-65be3095-5cb2-425c-a687-26e648f7207e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-65be3095-5cb2-425c-a687-26e648f7207e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-742bf520-3c78-4a3c-b22f-24b3b34c0fbd' class='xr-var-data-in' type='checkbox'><label for='data-742bf520-3c78-4a3c-b22f-24b3b34c0fbd' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>specific humidity in 2m</dd><dt><span>units</span></dt><dd>kg kg-1</dd><dt><span>vgrid</span></dt><dd>height_2m</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rlds</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-440580a7-6bdd-4bc0-9000-18d3cc8fd44a' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-440580a7-6bdd-4bc0-9000-18d3cc8fd44a' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-d41d10d4-b789-463f-b454-ae7b0d08b0a8' class='xr-var-data-in' type='checkbox'><label for='data-d41d10d4-b789-463f-b454-ae7b0d08b0a8' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>surface downwelling longwave radiation</dd><dt><span>standard_name</span></dt><dd>surface_downwelling_longwave_flux_in_air</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rlus</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-b7cf7dcd-7d6c-494e-83af-4eb1bc90a392' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-b7cf7dcd-7d6c-494e-83af-4eb1bc90a392' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-a5f9d8fa-5830-4c21-9a10-3536c5efbe2e' class='xr-var-data-in' type='checkbox'><label for='data-a5f9d8fa-5830-4c21-9a10-3536c5efbe2e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>surface upwelling longwave radiation</dd><dt><span>standard_name</span></dt><dd>surface_upwelling_longwave_flux_in_air</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rlut</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-4757ebac-5169-4084-a3ba-a004d336968c' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-4757ebac-5169-4084-a3ba-a004d336968c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-5bdfcd3b-1498-41f0-90f2-90717e3bba1b' class='xr-var-data-in' type='checkbox'><label for='data-5bdfcd3b-1498-41f0-90f2-90717e3bba1b' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>toa outgoing longwave radiation</dd><dt><span>standard_name</span></dt><dd>toa_outgoing_longwave_flux</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>toa</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rsds</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-837a07e6-e4de-409e-992b-91a3b4a3d196' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-837a07e6-e4de-409e-992b-91a3b4a3d196' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-788e42c8-cb22-46b4-ad6f-ff96c1d9c686' class='xr-var-data-in' type='checkbox'><label for='data-788e42c8-cb22-46b4-ad6f-ff96c1d9c686' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>surface downwelling shortwave radiation</dd><dt><span>standard_name</span></dt><dd>surface_downwelling_shortwave_flux_in_air</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rsdt</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-5606f57d-4752-4bd1-b137-501948e66017' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5606f57d-4752-4bd1-b137-501948e66017' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0b98e19f-f992-40b1-8d80-e80f25a1d498' class='xr-var-data-in' type='checkbox'><label for='data-0b98e19f-f992-40b1-8d80-e80f25a1d498' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>toa incident shortwave radiation</dd><dt><span>standard_name</span></dt><dd>toa_incoming_shortwave_flux</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>toa</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rsus</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-3db92588-0ee7-4642-9495-0a49f3c765ae' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-3db92588-0ee7-4642-9495-0a49f3c765ae' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-f3958af9-918f-4c2c-999f-bc270ab3109f' class='xr-var-data-in' type='checkbox'><label for='data-f3958af9-918f-4c2c-999f-bc270ab3109f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>surface upwelling shortwave radiation</dd><dt><span>standard_name</span></dt><dd>surface_upwelling_shortwave_flux_in_air</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>rsut</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-a2ac6284-b7dc-4104-b185-4dd5766a024e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-a2ac6284-b7dc-4104-b185-4dd5766a024e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-7ca16511-ae58-49d6-bd1f-756db58c6472' class='xr-var-data-in' type='checkbox'><label for='data-7ca16511-ae58-49d6-bd1f-756db58c6472' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>toa outgoing shortwave radiation</dd><dt><span>standard_name</span></dt><dd>toa_outgoing_shortwave_flux</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>toa</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>seb_forc_hflx_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-96fda0cd-1842-4523-b3c8-e5afb9b2a9c4' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-96fda0cd-1842-4523-b3c8-e5afb9b2a9c4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-fc9e7cea-4999-47eb-bdd1-152924cb41e2' class='xr-var-data-in' type='checkbox'><label for='data-fc9e7cea-4999-47eb-bdd1-152924cb41e2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>additional heat flux at surface</dd><dt><span>units</span></dt><dd>W m-2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>seb_heat_cap_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-cfb2f46b-4cf2-4dee-9bf0-c141f5436947' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-cfb2f46b-4cf2-4dee-9bf0-c141f5436947' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-abeb7d4b-691a-4156-9a4e-24ab54db5253' class='xr-var-data-in' type='checkbox'><label for='data-abeb7d4b-691a-4156-9a4e-24ab54db5253' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>surface layer heat capacity</dd><dt><span>units</span></dt><dd>J m-2 K-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>sfcwind</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-eb49146a-e6e1-43d4-988a-9d9afb120ad5' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-eb49146a-e6e1-43d4-988a-9d9afb120ad5' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-332117d9-4d67-4f35-b87b-b49f1a80792e' class='xr-var-data-in' type='checkbox'><label for='data-332117d9-4d67-4f35-b87b-b49f1a80792e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>10m windspeed</dd><dt><span>units</span></dt><dd>m s-1</dd><dt><span>vgrid</span></dt><dd>height_10m</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>sic</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-31d72b6a-7045-410d-9737-5cadc7343bd4' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-31d72b6a-7045-410d-9737-5cadc7343bd4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-673099ad-db25-4ee8-915b-87873f4d7efa' class='xr-var-data-in' type='checkbox'><label for='data-673099ad-db25-4ee8-915b-87873f4d7efa' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>fraction of ocean covered by sea ice</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>sit</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-fc3d2fe9-d1d1-4bd0-840f-db6a9a77885c' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-fc3d2fe9-d1d1-4bd0-840f-db6a9a77885c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-557269c3-daf2-4a66-9d86-e5bcabf673a9' class='xr-var-data-in' type='checkbox'><label for='data-557269c3-daf2-4a66-9d86-e5bcabf673a9' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>sea ice thickness</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>snow_to_ice</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-dddef4c6-db64-4d11-b425-5864e827dfc4' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-dddef4c6-db64-4d11-b425-5864e827dfc4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-3cfd794a-6cd1-4560-a82e-58052d46b5f4' class='xr-var-data-in' type='checkbox'><label for='data-3cfd794a-6cd1-4560-a82e-58052d46b5f4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>amount of snow that is transformed to ice</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>generic_ice</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>so</span></div><div class='xr-var-dims'>(time, depth_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-4d0d08a2-b548-47b7-ae0d-6226083b03a4' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-4d0d08a2-b548-47b7-ae0d-6226083b03a4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-90b8aac3-5c87-4781-9682-cc1550932c3b' class='xr-var-data-in' type='checkbox'><label for='data-90b8aac3-5c87-4781-9682-cc1550932c3b' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>sea water salinity</dd><dt><span>standard_name</span></dt><dd>sea_water_salinity</dd><dt><span>units</span></dt><dd>psu</dd><dt><span>vgrid</span></dt><dd>depth_below_sea</dd></dl></div><div class='xr-var-data'><pre>[9467712 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>sse_grnd_hflx_old_box</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-ba398b0e-45db-4581-bb79-08b8d5d5f57d' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-ba398b0e-45db-4581-bb79-08b8d5d5f57d' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0ea22a31-d932-4898-b46b-a3f1100ebd6f' class='xr-var-data-in' type='checkbox'><label for='data-0ea22a31-d932-4898-b46b-a3f1100ebd6f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Ground heat flux (old)</dd><dt><span>units</span></dt><dd>J m-2 s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>sse_t_soil_sl_box</span></div><div class='xr-var-dims'>(time, soil_depth_energy_level, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-e5d48786-bb14-478f-8b78-49ba1c4d10f9' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-e5d48786-bb14-478f-8b78-49ba1c4d10f9' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-33f87722-a0de-4df5-aa8f-2d77894319bd' class='xr-var-data-in' type='checkbox'><label for='data-33f87722-a0de-4df5-aa8f-2d77894319bd' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>jsbach</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>standard_name</span></dt><dd>soil_temperature</dd><dt><span>units</span></dt><dd>K</dd><dt><span>vgrid</span></dt><dd>soil_depth_energy</dd></dl></div><div class='xr-var-data'><pre>[657480 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>stretch_c</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-eead93fc-94ea-4f09-badb-fbb63a22eec1' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-eead93fc-94ea-4f09-badb-fbb63a22eec1' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-2c4129c4-5e84-45e2-bb77-fb70410afb42' class='xr-var-data-in' type='checkbox'><label for='data-2c4129c4-5e84-45e2-bb77-fb70410afb42' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>zstar surface stretch at cell center</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>ta</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-b6eb73be-23d6-4080-91cf-d0457bdeb352' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-b6eb73be-23d6-4080-91cf-d0457bdeb352' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-bcc3e5d1-9fac-4edc-84b2-fec6fc1a48fc' class='xr-var-data-in' type='checkbox'><label for='data-bcc3e5d1-9fac-4edc-84b2-fec6fc1a48fc' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Temperature</dd><dt><span>standard_name</span></dt><dd>air_temperature</dd><dt><span>units</span></dt><dd>K</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>tas</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-3f40587d-447b-48ac-9b1c-86a3856c8e35' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-3f40587d-447b-48ac-9b1c-86a3856c8e35' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e19f346a-5a6e-4bf2-be94-824f890674dd' class='xr-var-data-in' type='checkbox'><label for='data-e19f346a-5a6e-4bf2-be94-824f890674dd' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>temperature in 2m</dd><dt><span>standard_name</span></dt><dd>air_temperature</dd><dt><span>units</span></dt><dd>K</dd><dt><span>vgrid</span></dt><dd>height_2m</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>tauu</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-007bdcec-b28a-4ffe-9f5e-5dc1521f4326' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-007bdcec-b28a-4ffe-9f5e-5dc1521f4326' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-8a375f97-dc35-4b08-964b-5bf13e8b35c5' class='xr-var-data-in' type='checkbox'><label for='data-8a375f97-dc35-4b08-964b-5bf13e8b35c5' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>u-momentum flux at the surface</dd><dt><span>units</span></dt><dd>N m-2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>tauv</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-4817c74c-4e3c-471e-a41e-3940a22f10fa' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-4817c74c-4e3c-471e-a41e-3940a22f10fa' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-58d76d18-e75d-4b01-bab5-710cac64bb70' class='xr-var-data-in' type='checkbox'><label for='data-58d76d18-e75d-4b01-bab5-710cac64bb70' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>v-momentum flux at the surface</dd><dt><span>units</span></dt><dd>N m-2</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>tke</span></div><div class='xr-var-dims'>(time, depth_half, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-5463d9e4-5cfa-450d-9a23-10b5d3fcbcb3' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5463d9e4-5cfa-450d-9a23-10b5d3fcbcb3' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-feb40063-0c4a-42c4-80a1-dd79088e3c89' class='xr-var-data-in' type='checkbox'><label for='data-feb40063-0c4a-42c4-80a1-dd79088e3c89' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>turbulent kinetic energy</dd><dt><span>units</span></dt><dd>m2 s-2</dd><dt><span>vgrid</span></dt><dd>depth_below_sea_half</dd></dl></div><div class='xr-var-data'><pre>[9599208 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>to</span></div><div class='xr-var-dims'>(time, depth_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-44e3890d-734a-4112-ae38-aa7bfc469148' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-44e3890d-734a-4112-ae38-aa7bfc469148' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-bfd7522c-8915-4541-9b0f-24cd03c80b9e' class='xr-var-data-in' type='checkbox'><label for='data-bfd7522c-8915-4541-9b0f-24cd03c80b9e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>sea water potential temperature</dd><dt><span>standard_name</span></dt><dd>sea_water_potential_temperature</dd><dt><span>units</span></dt><dd>degC</dd><dt><span>vgrid</span></dt><dd>depth_below_sea</dd></dl></div><div class='xr-var-data'><pre>[9467712 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>ts</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-26798bba-55da-40e8-9cdc-bbf196d8e1e4' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-26798bba-55da-40e8-9cdc-bbf196d8e1e4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-81a5d88a-c035-4dbb-b027-65baae0b05c1' class='xr-var-data-in' type='checkbox'><label for='data-81a5d88a-c035-4dbb-b027-65baae0b05c1' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>surface temperature</dd><dt><span>standard_name</span></dt><dd>surface_temperature</dd><dt><span>units</span></dt><dd>K</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>u</span></div><div class='xr-var-dims'>(time, depth_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-37816c73-288d-429d-a4a4-b09f21af8396' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-37816c73-288d-429d-a4a4-b09f21af8396' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-775dd0ae-2322-4551-8bcf-7e6d139621d2' class='xr-var-data-in' type='checkbox'><label for='data-775dd0ae-2322-4551-8bcf-7e6d139621d2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>u zonal velocity component</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>depth_below_sea</dd></dl></div><div class='xr-var-data'><pre>[9467712 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>u_vint</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-afe5b45d-8c75-4342-b544-75cd7cba8392' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-afe5b45d-8c75-4342-b544-75cd7cba8392' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6fbe0977-deb2-4aa5-b38e-6ea42238fc15' class='xr-var-data-in' type='checkbox'><label for='data-6fbe0977-deb2-4aa5-b38e-6ea42238fc15' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertically integrated barotropic zonal velocity</dd><dt><span>units</span></dt><dd>m2 s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>ua</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-193d93ed-ea23-4821-bbbb-e42bd150d8be' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-193d93ed-ea23-4821-bbbb-e42bd150d8be' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-2f0c9c4c-07ba-4c5b-81ac-0223e3c66584' class='xr-var-data-in' type='checkbox'><label for='data-2f0c9c4c-07ba-4c5b-81ac-0223e3c66584' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Zonal wind</dd><dt><span>standard_name</span></dt><dd>eastward_wind</dd><dt><span>units</span></dt><dd>m s-1</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>uas</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-d9ed6277-9330-4e49-8054-33ba9247a48c' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-d9ed6277-9330-4e49-8054-33ba9247a48c' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-619e84ff-9bf5-45d4-97eb-f2545cb2717b' class='xr-var-data-in' type='checkbox'><label for='data-619e84ff-9bf5-45d4-97eb-f2545cb2717b' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>zonal wind in 10m</dd><dt><span>units</span></dt><dd>m s-1</dd><dt><span>vgrid</span></dt><dd>height_10m</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>v</span></div><div class='xr-var-dims'>(time, depth_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-d8b3b8ab-b3d5-4f46-8474-21a5a993ab79' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-d8b3b8ab-b3d5-4f46-8474-21a5a993ab79' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6fa43695-abb1-4a92-9959-c180ac98f19a' class='xr-var-data-in' type='checkbox'><label for='data-6fa43695-abb1-4a92-9959-c180ac98f19a' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>v meridional velocity component</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>depth_below_sea</dd></dl></div><div class='xr-var-data'><pre>[9467712 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>v_vint</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-d775affb-6a39-4e13-a4c8-810e3bd66267' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-d775affb-6a39-4e13-a4c8-810e3bd66267' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-1536b38f-1404-4995-988f-e051d3a5dc5d' class='xr-var-data-in' type='checkbox'><label for='data-1536b38f-1404-4995-988f-e051d3a5dc5d' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertically integrated meridional zonal velocity</dd><dt><span>units</span></dt><dd>m2 s-1</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>va</span></div><div class='xr-var-dims'>(time, level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-fc21f7b8-8864-4110-bb47-a200ffc28636' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-fc21f7b8-8864-4110-bb47-a200ffc28636' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-2bb3eba8-c9d7-4eba-89a1-59b98ce329d4' class='xr-var-data-in' type='checkbox'><label for='data-2bb3eba8-c9d7-4eba-89a1-59b98ce329d4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>Meridional wind</dd><dt><span>standard_name</span></dt><dd>northward_wind</dd><dt><span>units</span></dt><dd>m s-1</dd><dt><span>vgrid</span></dt><dd>reference</dd></dl></div><div class='xr-var-data'><pre>[11834640 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>vas</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-6641bdcc-db41-422a-9d06-13aca4f3d8cb' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-6641bdcc-db41-422a-9d06-13aca4f3d8cb' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-3f266cf0-cffa-4355-a5bc-d0ce20c88c35' class='xr-var-data-in' type='checkbox'><label for='data-3f266cf0-cffa-4355-a5bc-d0ce20c88c35' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>meridional wind in 10m</dd><dt><span>units</span></dt><dd>m s-1</dd><dt><span>vgrid</span></dt><dd>height_10m</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>w</span></div><div class='xr-var-dims'>(time, depth_half, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-073f7a62-5fa6-4a27-b5ee-62c372a83f26' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-073f7a62-5fa6-4a27-b5ee-62c372a83f26' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-9744cfc4-cef0-40ba-85b3-1b57064b91c7' class='xr-var-data-in' type='checkbox'><label for='data-9744cfc4-cef0-40ba-85b3-1b57064b91c7' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertical velocity at cells</dd><dt><span>units</span></dt><dd>m/s</dd><dt><span>vgrid</span></dt><dd>depth_below_sea_half</dd></dl></div><div class='xr-var-data'><pre>[9599208 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wa_phy</span></div><div class='xr-var-dims'>(time, level_half, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-41836f43-0123-401f-94a4-730ed3ffc1cc' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-41836f43-0123-401f-94a4-730ed3ffc1cc' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e677950b-f859-4f56-ad09-36e85cf431d6' class='xr-var-data-in' type='checkbox'><label for='data-e677950b-f859-4f56-ad09-36e85cf431d6' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>atmo</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>vertical velocity</dd><dt><span>units</span></dt><dd>m s-1</dd><dt><span>vgrid</span></dt><dd>reference_half</dd></dl></div><div class='xr-var-data'><pre>[11966136 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>zg</span></div><div class='xr-var-dims'>(level_full, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-71d084ce-95e2-4428-a876-ac0287217c5a' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-71d084ce-95e2-4428-a876-ac0287217c5a' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-d454e4c4-619e-49b2-9980-b08951a420a8' class='xr-var-data-in' type='checkbox'><label for='data-d454e4c4-619e-49b2-9980-b08951a420a8' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>geometric height at full level center</dd><dt><span>standard_name</span></dt><dd>height</dd><dt><span>units</span></dt><dd>m</dd></dl></div><div class='xr-var-data'><pre>[1080 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>zghalf</span></div><div class='xr-var-dims'>(level_half, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-3f80ea65-7534-489e-8b0e-fde4f04c0678' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-3f80ea65-7534-489e-8b0e-fde4f04c0678' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-8e3f050a-7723-4faa-8c26-8cbc7f15cc72' class='xr-var-data-in' type='checkbox'><label for='data-8e3f050a-7723-4faa-8c26-8cbc7f15cc72' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>geometric height at half level center</dd><dt><span>standard_name</span></dt><dd>height</dd><dt><span>units</span></dt><dd>m</dd></dl></div><div class='xr-var-data'><pre>[1092 values with dtype=float32]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>zos</span></div><div class='xr-var-dims'>(time, cell)</div><div class='xr-var-dtype'>float32</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-ed6f9b51-3621-4cf5-ba72-065bcb550f79' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-ed6f9b51-3621-4cf5-ba72-065bcb550f79' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ecc6b363-4fe8-462e-9e63-5f0c0923a5bd' class='xr-var-data-in' type='checkbox'><label for='data-ecc6b363-4fe8-462e-9e63-5f0c0923a5bd' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>cell_methods</span></dt><dd>time: mean cell: mean</dd><dt><span>component</span></dt><dd>ocean</dd><dt><span>grid_mapping</span></dt><dd>crs</dd><dt><span>long_name</span></dt><dd>zstar sfc elevation at cell center</dd><dt><span>units</span></dt><dd>m</dd><dt><span>vgrid</span></dt><dd>surface</dd></dl></div><div class='xr-var-data'><pre>[131496 values with dtype=float32]</pre></div></li></ul></div></li></ul></div></div>
